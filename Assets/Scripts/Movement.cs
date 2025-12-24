@@ -5,7 +5,8 @@ public class Movement : MonoBehaviour
 {
     [SerializeField] InputAction thrust;
     [SerializeField] InputAction rotation;
-    [SerializeField] float thrustStrength = 1f;
+    [SerializeField] float thrustStrength = 100f;
+    [SerializeField] float rotationStrength = 100f;
     Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
@@ -36,6 +37,19 @@ public class Movement : MonoBehaviour
     void ProcessRotation()
     {
         float rotationValue = rotation.ReadValue<float>();
-        Debug.Log("Rotation Value" + rotationValue);
+        if (rotationValue < 0)
+        {
+            ApplyRotation(rotationStrength);
+        }
+        else if (rotationValue > 0)
+        {
+            ApplyRotation(-rotationStrength);
+        }
+        
+
+        void ApplyRotation(float rotationThisFrame)
+        {
+            transform.Rotate(Vector3.forward * rotationThisFrame * Time.fixedDeltaTime);
+        }
     }
 }
