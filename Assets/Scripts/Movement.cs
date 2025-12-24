@@ -4,12 +4,14 @@ using UnityEngine.InputSystem;
 public class Movement : MonoBehaviour
 {
     [SerializeField] InputAction thrust;
+    [SerializeField] InputAction rotation;
     [SerializeField] float thrustStrength = 1f;
     Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnEnable()
     {
         thrust.Enable();
+        rotation.Enable();
     }
     void Start()
     {
@@ -19,9 +21,21 @@ public class Movement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        ProcessThrust();
+        ProcessRotation();
+    }
+
+    void ProcessThrust()
+    {
         if (thrust.IsPressed())
         {
             rb.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
         }
+    }
+
+    void ProcessRotation()
+    {
+        float rotationValue = rotation.ReadValue<float>();
+        Debug.Log("Rotation Value" + rotationValue);
     }
 }
