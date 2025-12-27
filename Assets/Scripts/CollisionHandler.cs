@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CollisionHandler : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class CollisionHandler : MonoBehaviour
                 ProcessFinish();
                 break;
             default:
-                ProcessDamage();
+                ReloadLevel();
                 break;
         }
     }
@@ -33,8 +34,9 @@ public class CollisionHandler : MonoBehaviour
     {
         Debug.Log("Finish collision");
     }
-    void ProcessDamage()
+    void ReloadLevel()
     {
-        Debug.Log("Take Damage");
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentScene);
     }
 }
