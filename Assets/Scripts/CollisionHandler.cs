@@ -14,7 +14,7 @@ public class CollisionHandler : MonoBehaviour
                 ProcessFuel();
                 break;
             case "Finish":
-                ProcessFinish();
+                LoadNextLevel();
                 break;
             default:
                 ReloadLevel();
@@ -30,9 +30,15 @@ public class CollisionHandler : MonoBehaviour
     {
         Debug.Log("Fuel collision");
     }
-    void ProcessFinish()
+    void LoadNextLevel()
     {
-        Debug.Log("Finish collision");
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+        int nextLevel = currentScene + 1;
+        if (nextLevel == SceneManager.sceneCountInBuildSettings)
+        {
+            nextLevel = 0;
+        }
+        SceneManager.LoadScene(nextLevel);
     }
     void ReloadLevel()
     {
