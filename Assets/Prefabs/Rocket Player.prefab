@@ -281,8 +281,8 @@ MonoBehaviour:
       m_Action: Rotation
       m_Flags: 8
     m_Flags: 0
-  thrustStrength: 100
-  rotationStrength: 100
+  thrustStrength: 300
+  rotationStrength: 200
   mainEngine: {fileID: 8300000, guid: ac2afe4b3dca9a84eb364f3c5692d74f, type: 3}
   rightThrustParticles: {fileID: 3197414223057430664}
   leftThrustParticles: {fileID: 4770408039490067611}
