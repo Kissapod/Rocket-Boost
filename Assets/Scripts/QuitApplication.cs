@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class QuitApplication : MonoBehaviour
 {
@@ -11,9 +12,10 @@ public class QuitApplication : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.lKey.wasPressedThisFrame)
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            LoadNextLevel();
+            Debug.Log("Quit");
+            Application.Quit();
         }
     }
 }
